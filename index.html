@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamVerse - Discover Entertainment</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0f0f1a;
+            color: #ffffff;
+        }
+        header {
+            background-color: #1a1a2e;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e50914;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            margin-left: 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            color: #e50914;
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('hero-bg.jpg');
+            height: 500px;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        .search-bar {
+            width: 60%;
+            max-width: 600px;
+            padding: 15px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1.2rem;
+            background: rgba(255,255,255,0.9);
+        }
+        .content-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e50914;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .content-card {
+            background: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .content-card:hover {
+            transform: scale(1.05);
+        }
+        .content-card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+        }
+        .content-info {
+            padding: 15px;
+        }
+        .content-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+        .content-info p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+            color: #aaaaaa;
+        }
+        .rating {
+            color: #ffcc00;
+        }
+        footer {
+            background-color: #1a1a2e;
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        footer a {
+            color: #e50909;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">StreamVerse</div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="tvshows.html">TV Shows</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Unlimited Entertainment</h1>
+        <p>Discover thousands of movies and TV shows to stream anytime, anywhere</p>
+        <input type="text" class="search-bar" placeholder="Search for movies, TV shows...">
+    </section>
+
+    <div class="content-container">
+        <h2 class="section-title">Featured Movies</h2>
+        <div class="content-grid">
+            <!-- Movie 1 -->
+            <div class="content-card">
+                <img src="movie9.jpg" alt="Movie Poster">
+                <div class="content-info">
+                    <h3>Dune: Part Two</h3>
+                    <p class="rating">★★★★☆</p>
+                    <p>2024 • Sci-Fi</p>
+                </div>
+            </div>
+            
+            <!-- Movie 2 -->
+            <div class="content-card">
+                <img src="movie10.jpg" alt="Movie Poster">
+                <div class="content-info">
+                    <h3>Oppenheimer</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>2023 • Biography</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Popular TV Shows</h2>
+        <div class="content-grid">
+            <!-- TV Show 1 -->
+            <div class="content-card">
+                <img src="show3.jpg" alt="TV Show Poster">
+                <div class="content-info">
+                    <h3>Stranger Things</h3>
+                    <p class="rating">★★★★☆</p>
+                    <p>4 Seasons • Drama</p>
+                </div>
+            </div>
+            
+            <!-- TV Show 2 -->
+            <div class="content-card">
+                <img src="show4.jpg" alt="TV Show Poster">
+                <div class="content-info">
+                    <h3>The Mandalorian</h3>
+                    <p class="rating">★★★★☆</p>
+                    <p>3 Seasons • Sci-Fi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 StreamVerse. All rights reserved. | <a href="about.html">About Us</a> | <a href="privacy.html">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        // Simple search functionality
+        document.querySelector('.search-bar').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value.toLowerCase();
+                alert(`Searching for: ${searchTerm}`);
+                // In a real implementation, this would redirect to search results
+            }
+        });
+    </script>
+</body>
+</html>

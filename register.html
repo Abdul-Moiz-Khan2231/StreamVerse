@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | StreamVerse</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0f0f1a;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .registration-form {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #1a1a2e;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background: #0f0f1a;
+            color: white;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #e50914;
+        }
+        .error {
+            color: #ff4444;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .submit-btn {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: #ff0000;
+        }
+        .radio-group {
+            margin: 10px 0;
+        }
+        .radio-group label {
+            display: inline;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+        .terms-label {
+            display: inline;
+            margin-left: 8px;
+        }
+        a {
+            color: #e50914;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .success-message {
+            color: #4CAF50;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-form">
+        <h2>Create Your Account</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+                <div id="usernameError" class="error">Username must be 4-20 characters long</div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+                <div id="emailError" class="error">Please enter a valid email address</div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <div id="passwordError" class="error">Password must be at least 8 characters</div>
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" required>
+                <div id="confirmPasswordError" class="error">Passwords do not match</div>
+            </div>
+            <div class="form-group">
+                <label>Subscription Plan:</label>
+                <div class="radio-group">
+                    <input type="radio" id="basic" name="plan" value="basic" checked>
+                    <label for="basic">Basic (Free)</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" id="premium" name="plan" value="premium">
+                    <label for="premium">Premium ($9.99/month)</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms" class="terms-label">I agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a></label>
+                <div id="termsError" class="error">You must accept the terms</div>
+            </div>
+            <button type="submit" class="submit-btn">Register</button>
+            <div id="successMessage" class="success-message">Registration successful! Redirecting...</div>
+        </form>
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registerForm');
+            const username = document.getElementById('username');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm-password');
+            const terms = document.getElementById('terms');
+            
+            // Real-time validation
+            username.addEventListener('input', validateUsername);
+            email.addEventListener('input', validateEmail);
+            password.addEventListener('input', validatePassword);
+            confirmPassword.addEventListener('input', validateConfirmPassword);
+            terms.addEventListener('change', validateTerms);
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate all fields
+                const isUsernameValid = validateUsername();
+                const isEmailValid = validateEmail();
+                const isPasswordValid = validatePassword();
+                const isConfirmPasswordValid = validateConfirmPassword();
+                const isTermsValid = validateTerms();
+                
+                if (isUsernameValid && isEmailValid && isPasswordValid && 
+                    isConfirmPasswordValid && isTermsValid) {
+                    
+                    // Show success message
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // Simulate form submission (in a real app, this would be an AJAX call)
+                    setTimeout(function() {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                }
+            });
+            
+            function validateUsername() {
+                const usernameValue = username.value.trim();
+                const usernameError = document.getElementById('usernameError');
+                
+                if (usernameValue.length < 4 || usernameValue.length > 20) {
+                    usernameError.style.display = 'block';
+                    username.style.borderColor = '#ff4444';
+                    return false;
+                } else {
+                    usernameError.style.display = 'none';
+                    username.style.borderColor = '#333';
+                    return true;
+                }
+            }
+            
+            function validateEmail() {
+                const emailValue = email.value.trim();
+                const emailError = document.getElementById('emailError');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!emailRegex.test(emailValue)) {
+                    emailError.style.display = 'block';
+                    email.style.borderColor = '#ff4444';
+                    return false;
+                } else {
+                    emailError.style.display = 'none';
+                    email.style.borderColor = '#333';
+                    return true;
+                }
+            }
+            
+            function validatePassword() {
+                const passwordValue = password.value;
+                const passwordError = document.getElementById('passwordError');
+                
+                if (passwordValue.length < 8) {
+                    passwordError.style.display = 'block';
+                    password.style.borderColor = '#ff4444';
+                    return false;
+                } else {
+                    passwordError.style.display = 'none';
+                    password.style.borderColor = '#333';
+                    return true;
+                }
+            }
+            
+            function validateConfirmPassword() {
+                const confirmPasswordValue = confirmPassword.value;
+                const passwordValue = password.value;
+                const confirmPasswordError = document.getElementById('confirmPasswordError');
+                
+                if (confirmPasswordValue !== passwordValue) {
+                    confirmPasswordError.style.display = 'block';
+                    confirmPassword.style.borderColor = '#ff4444';
+                    return false;
+                } else {
+                    confirmPasswordError.style.display = 'none';
+                    confirmPassword.style.borderColor = '#333';
+                    return true;
+                }
+            }
+            
+            function validateTerms() {
+                const termsError = document.getElementById('termsError');
+                
+                if (!terms.checked) {
+                    termsError.style.display = 'block';
+                    return false;
+                } else {
+                    termsError.style.display = 'none';
+                    return true;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

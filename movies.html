@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies | StreamVerse</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0f0f1a;
+            color: #ffffff;
+        }
+        header {
+            background-color: #1a1a2e;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e50914;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav ul li {
+            margin-left: 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        nav ul li a.active {
+            color: #e50914;
+            font-weight: bold;
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('movie-hero.jpg');
+            height: 400px;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 50px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+        .content-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e50914;
+        }
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        select {
+            padding: 8px 15px;
+            background: #2a2a3a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        .search-box {
+            padding: 8px 15px;
+            background: #2a2a3a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 250px;
+        }
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .movie-card {
+            background: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .movie-card:hover {
+            transform: scale(1.05);
+        }
+        .movie-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: fill;
+        }
+        .movie-info {
+            padding: 15px;
+        }
+        .movie-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+        .movie-info p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+            color: #aaaaaa;
+        }
+        .rating {
+            color: #ffcc00;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 10px;
+        }
+        .page-btn {
+            background: #2a2a3a;
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .page-btn.active {
+            background: #e50914;
+        }
+        footer {
+            background-color: #0f0f1a;
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">StreamVerse</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html" class="active">Movies</a></li>
+                <li><a href="tvshows.html">TV Shows</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Discover Amazing Movies</h1>
+        <p>Browse our vast collection of films from all genres and eras. Find your next favorite movie today!</p>
+    </section>
+
+    <div class="content-container">
+        <div class="filter-bar">
+            <div class="filter-group">
+                <span>Filter by:</span>
+                <select>
+                    <option>All Genres</option>
+                    <option>Action</option>
+                    <option>Comedy</option>
+                    <option>Drama</option>
+                    <option>Sci-Fi</option>
+                    <option>Horror</option>
+                </select>
+                <select>
+                    <option>All Years</option>
+                    <option>2020s</option>
+                    <option>2010s</option>
+                    <option>2000s</option>
+                    <option>1990s</option>
+                </select>
+            </div>
+            <input type="text" class="search-box" placeholder="Search movies...">
+        </div>
+
+        <h2 class="section-title">Popular Movies</h2>
+        <div class="movie-grid">
+            <!-- Movie 1 -->
+            <div class="movie-card">
+                <img src="movie2.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>The Shawshank Redemption</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>1994 • Drama</p>
+                </div>
+            </div>
+            
+            <!-- Movie 2 -->
+            <div class="movie-card">
+                <img src="movie1.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>The Godfather</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>1972 • Crime</p>
+                </div>
+            </div>
+            
+            <!-- Movie 3 -->
+            <div class="movie-card">
+                <img src="movie3.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Moana2</h3>
+                    <p class="rating">★★★★☆</p>
+                    <p>2024 • Adventure<p>
+                </div>
+            </div>
+            
+            <!-- Movie 4 -->
+            <div class="movie-card">
+                <img src="movie5.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>The Dark Knight</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>2008 • Action</p>
+                </div>
+            </div>
+            
+            <!-- Movie 5 -->
+            <div class="movie-card">
+                <img src="movie4.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Fight Club</h3>
+                    <p class="rating">★★★★☆</p>
+                    <p>1999 • Drama</p>
+                </div>
+            </div>
+            
+            <!-- Movie 6 -->
+            <div class="movie-card">
+                <img src="movie6.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Inception</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>2010 • Sci-Fi</p>
+                </div>
+            </div>
+            
+            <!-- Movie 7 -->
+            <div class="movie-card">
+                <img src="movie7.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>The Matrix</h3>
+                    <p class="rating">★★★★☆</p>
+                    <p>1999 • Sci-Fi</p>
+                </div>
+            </div>
+            
+            <!-- Movie 8 -->
+            <div class="movie-card">
+                <img src="movie8.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Parasite</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>2019 • Drama</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">New Releases</h2>
+        <div class="movie-grid">
+            <!-- New Release 1 -->
+            <div class="movie-card">
+                <img src="movie9.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Dune: Part Two</h3>
+                    <p class="rating">★★★★☆</p>
+                    <p>2024 • Sci-Fi</p>
+                </div>
+            </div>
+            
+            <!-- New Release 2 -->
+            <div class="movie-card">
+                <img src="movie10.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Oppenheimer</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>2023 • Biography</p>
+                </div>
+            </div>
+            
+            <!-- New Release 3 -->
+            <div class="movie-card">
+                <img src="movie11.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>The Batman</h3>
+                    <p class="rating">★★★★☆</p>
+                    <p>2022 • Action</p>
+                </div>
+            </div>
+            
+            <!-- New Release 4 -->
+            <div class="movie-card">
+                <img src="movie12.jpg" alt="Movie Poster">
+                <div class="movie-info">
+                    <h3>Everything Everywhere All at Once</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>2022 • Adventure</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 StreamVerse. All rights reserved.| <a href="about.html">About Us</a> | <a href="privacy.html">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        // Simple filter functionality
+        document.querySelector('.search-box').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const movies = document.querySelectorAll('.movie-card');
+            
+            movies.forEach(movie => {
+                const title = movie.querySelector('h3').textContent.toLowerCase();
+                if (title.includes(searchTerm)) {
+                    movie.style.display = 'block';
+                } else {
+                    movie.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
